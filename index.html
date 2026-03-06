@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你是否已经逃出原生家庭的阴影？</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Serif SC', serif;
+      background-color: #faf9f6;
+      color: #333;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.5s ease;
+    }
+    .fade-enter {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .fade-enter-active {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-exit {
+      opacity: 1;
+    }
+    .fade-exit-active {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .option-card {
+      transition: all 0.2s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .option-selected {
+      border-color: #8b7355;
+      background-color: #f5f1eb;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-8">
+
+  <main id="app-container" class="w-full max-w-2xl mx-auto glass-panel rounded-2xl shadow-sm p-6 sm:p-12 relative overflow-hidden min-h-[400px] flex flex-col justify-center">
+    
+    <!-- Intro Screen -->
+    <div id="screen-intro" class="text-center">
+      <h1 class="text-3xl sm:text-4xl font-semibold mb-6 text-[#4a4036] leading-relaxed">
+        你是否已经逃出原生家庭的阴影？
+      </h1>
+      <p class="text-[#665d52] text-lg mb-10 leading-loose">
+        这是一次关于自我觉察的探索。<br>
+        15个日常场景，没有对错，请跟随直觉，诚实地面对内心的声音。
+      </p>
+      <button id="btn-start" class="bg-[#8b7355] text-white px-8 py-3 rounded-full text-lg hover:bg-[#725e45] transition-colors shadow-sm">
+        开始测试
+      </button>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="screen-question" class="hidden w-full">
+      <div class="mb-8 flex justify-between items-center text-sm text-[#8b7355] border-b border-[#e5e0d8] pb-4">
+        <span id="progress-text">进度: 1 / 15</span>
+        <div class="w-1/2 bg-[#e5e0d8] h-1 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-[#8b7355] h-full transition-all duration-300 w-0"></div>
+        </div>
+      </div>
+      
+      <div id="question-content" class="mb-8 fade-enter-active">
+        <h2 id="q-text" class="text-xl sm:text-2xl font-medium text-[#4a4036] leading-loose mb-6"></h2>
+        <div id="options-container" class="space-y-4">
+          <!-- Options injected by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center mt-8">
+        <button id="btn-prev" class="text-[#8b7355] hover:text-[#5c4c38] transition-colors hidden px-4 py-2">
+          上一题
+        </button>
+        <button id="btn-next" class="ml-auto bg-[#8b7355] text-white px-8 py-2.5 rounded-full hover:bg-[#725e45] transition-colors shadow-sm opacity-50 cursor-not-allowed" disabled>
+          下一题
+        </button>
+        <button id="btn-submit" class="ml-auto bg-[#8b7355] text-white px-8 py-2.5 rounded-full hover:bg-[#725e45] transition-colors shadow-sm hidden">
+          查看结果
+        </button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="screen-result" class="hidden text-center fade-enter">
+      <div class="mb-4 text-[#8b7355] text-lg">你的得分为 <span id="score-val" class="font-bold text-2xl"></span> / 45</div>
+      <h2 id="result-title" class="text-3xl font-semibold mb-6 text-[#4a4036]"></h2>
+      <div id="result-desc" class="text-[#665d52] text-base sm:text-lg mb-10 leading-loose text-left bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-[#f0ebe1]">
+      </div>
+      <button id="btn-restart" class="border border-[#8b7355] text-[#8b7355] px-8 py-3 rounded-full text-lg hover:bg-[#8b7355] hover:text-white transition-colors">
+        重新测试
+      </button>
+    </div>
+
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
